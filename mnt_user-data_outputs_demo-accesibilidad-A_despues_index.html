@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de eventos | Demostración DESPUÉS</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; color: #1f2937; background: #ffffff; line-height: 1.5; }
+
+        /* CORRECCIÓN: foco visible y consistente en todos los controles */
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 3px solid #3547c7;
+            outline-offset: 3px;
+        }
+
+        /* CORRECCIÓN: enlace para saltar el menú, visible solo con el foco del teclado */
+        .saltar { position: absolute; left: 16px; top: -70px; z-index: 10; padding: 12px 18px; border-radius: 8px; background: #ffffff; color: #1f2a6b; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px rgba(10, 15, 50, .25); }
+        .saltar:focus { top: 16px; }
+
+        .barra { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px; background: #eef2ff; }
+        .marca { font-weight: 700; color: #3547c7; text-decoration: none; }
+        .barra ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+        /* CORRECCIÓN: letra legible, contraste suficiente y zona táctil de al menos 44 px */
+        .barra a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; color: #374151; text-decoration: none; }
+        .barra a:hover { text-decoration: underline; }
+
+        .contenido { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+        h1 { margin: 0 0 8px; font-size: 2rem; }
+        .secundario { color: #4a5568; }
+
+        .banner { margin: 24px 0; padding: 40px 24px; border-radius: 14px; color: #ffffff; font-size: 1.6rem; font-weight: 700; background: linear-gradient(120deg, #293675, #5265e8); }
+
+        .campo label { display: block; margin-bottom: 6px; font-weight: 700; }
+        .buscar { width: 100%; max-width: 360px; padding: 10px 12px; border: 1px solid #6b7280; border-radius: 8px; }
+
+        /* CORRECCIÓN: columnas flexibles, sin desbordar a 375 px */
+        .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 24px; }
+        .tarjeta { padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; }
+        .tarjeta h2 { margin: 0 0 6px; font-size: 1.25rem; }
+        .tarjeta a { color: #3547c7; }
+
+        .acciones { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+        /* CORRECCIÓN: botón de icono con nombre accesible y tamaño táctil de 44 px */
+        .icono { width: 44px; height: 44px; border: 1px solid #6b7280; border-radius: 8px; background: #ffffff; cursor: pointer; font-size: 18px; }
+
+        .solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+        .pie { padding: 24px; text-align: center; color: #4a5568; border-top: 1px solid #e5e7eb; }
+    </style>
+</head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+    <header class="barra">
+        <a class="marca" href="#">EVENTOS</a>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Eventos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido" id="contenido">
+        <h1>Agenda de eventos</h1>
+        <p class="secundario">Demostración: versión DESPUÉS, con los problemas corregidos.</p>
+
+        <div class="banner" role="img" aria-label="Ilustración del evento Tech Fest 2026">TECH FEST 2026</div>
+
+        <div class="campo">
+            <label for="buscar">Buscar evento</label>
+            <input class="buscar" id="buscar" type="text" placeholder="Por ejemplo: feria">
+        </div>
+
+        <div class="tarjetas">
+            <article class="tarjeta">
+                <h2>Feria de tecnología</h2>
+                <p class="secundario">15 de diciembre de 2026 · Auditorio principal</p>
+                <p>Proyectos, herramientas y novedades tecnológicas.</p>
+                <div class="acciones">
+                    <a href="#">Ver detalle<span class="solo-lectores"> de Feria de tecnología</span></a>
+                    <button class="icono" type="button" aria-label="Editar evento Feria de tecnología"><span aria-hidden="true">✎</span></button>
+                </div>
+            </article>
+            <article class="tarjeta">
+                <h2>Taller de diseño web</h2>
+                <p class="secundario">18 de diciembre de 2026 · Laboratorio 2</p>
+                <p>Práctica guiada de maquetación y estilos.</p>
+                <div class="acciones">
+                    <a href="#">Ver detalle<span class="solo-lectores"> de Taller de diseño web</span></a>
+                    <button class="icono" type="button" aria-label="Editar evento Taller de diseño web"><span aria-hidden="true">✎</span></button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="pie">Eventos USFA · Demostración</footer>
+</body>
+</html>
